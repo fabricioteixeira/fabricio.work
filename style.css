@@ -42,6 +42,7 @@ h2{margin-bottom:60px}
 #list .st{position:absolute;left:calc((100% - 2*var(--c))/3 + var(--c));width:var(--sw);top:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s,visibility 0s .45s}
 #list .on .st{opacity:1;visibility:visible;transition:opacity .45s}
 #list video{aspect-ratio:16/10;object-fit:cover;margin-bottom:18px}
+#list video.wait{background:#141414;animation:wait .9s ease-in-out infinite alternate}@keyframes wait{to{background-color:#2b2b2b}}#list video.got{animation:got .35s}@keyframes got{from{opacity:.2}}
 #list video[src*=app-2],#list video[src*=vista]{aspect-ratio:16/9}#list .d{width:auto;right:0}#list .d p{position:relative}#list .two{position:relative;max-width:calc(var(--sw)*1.45);aspect-ratio:16/7.5;margin-bottom:18px}#list .two video{position:absolute;aspect-ratio:16/9;width:59.5%;margin:0;left:0;top:0}#list .two video+video{left:auto;top:auto;right:3.6%;bottom:0;box-shadow:0 0 0 6px #000,0 18px 60px 10px rgb(0 0 0/.7)}#list .st p{text-wrap:pretty}#list .st small{font:inherit;color:var(--soft)}#list .m p{color:var(--soft)}
 #list .n{width:auto;right:0}#list .n p{font-size:clamp(32px,3.7vw,66px);line-height:1.1;letter-spacing:-.025em;margin-top:-.12em;text-wrap:balance}#list .n small{display:block;margin-top:24px}
 

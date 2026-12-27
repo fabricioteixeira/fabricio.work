@@ -37,9 +37,16 @@ requestAnimationFrame(draw);
 const li=[...document.querySelectorAll('#list li')],small=matchMedia('(max-width:820px)');
 const choose=(x,tog)=>{const was=x.classList.contains('on');li.forEach(y=>{const o=y===x&&!(tog&&was);y.classList.toggle('on',o);y.firstChild.setAttribute('aria-expanded',o);y.querySelectorAll('video').forEach(v=>{if(o&&!was){v.currentTime=0;if(!still)v.play().catch(()=>{})}else if(!o)v.pause()})})};
 li.forEach(x=>{const b=x.firstChild;b.onpointerenter=e=>e.pointerType==='mouse'&&!small.matches&&choose(x);b.onfocus=()=>!small.matches&&b.matches(':focus-visible')&&choose(x);b.onclick=()=>choose(x,small.matches)});
-// posters and the first video wait until their section is near
-const near=m=>new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);e.target.querySelectorAll('video[data-poster]').forEach(v=>v.poster=v.dataset.poster);if(e.target.matches('#list ul'))choose(li[0])}),{rootMargin:m});
-near('150px').observe($('#list ul'));const far=near('700px');document.querySelectorAll('#proj article').forEach(x=>far.observe(x));
+// the first image of every project is fetched as soon as the page itself has loaded, so a drawer opens with its picture ready;
+// one opened before that shows a quiet pulse until the picture arrives
+const lv=[...document.querySelectorAll('#list video')],fetchFirst=()=>{for(const v of lv.splice(0)){const s=v.dataset.poster,m=new Image();m.onload=()=>{v.poster=s;v.style.background=`#000 url(${s}) center/cover`;v.classList.replace('wait','got')};m.onerror=()=>v.classList.remove('wait');m.src=s}};
+lv.forEach(v=>{v.classList.add('wait');v.addEventListener('playing',()=>v.classList.remove('wait'),{once:true})});
+if(document.readyState==='complete')fetchFirst();else addEventListener('load',fetchFirst);
+// the first video, and everything in the side projects, wait until they are near
+const near=(m,f)=>new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);f(e.target)}}),{rootMargin:m});
+li[0].classList.add('on');li[0].firstChild.setAttribute('aria-expanded',true);
+near('150px',()=>{fetchFirst();if(!still&&li[0].classList.contains('on'))li[0].querySelector('video').play().catch(()=>{})}).observe($('#list ul'));
+const far=near('700px',x=>x.querySelectorAll('video[data-poster]').forEach(v=>v.poster=v.dataset.poster));document.querySelectorAll('#proj article').forEach(x=>far.observe(x));
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!still?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.2});document.querySelectorAll('#proj video').forEach(v=>io.observe(v));
 // the pin lands on the page when its project comes into view, and can be moved around
 const pin=$('.pin');if(!still){pin.classList.add('up');new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){pin.decode().catch(()=>{}).then(()=>pin.classList.remove('up'));o.disconnect()}}),{threshold:.45}).observe($('#p2 figure'))}
