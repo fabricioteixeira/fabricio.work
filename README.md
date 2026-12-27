@@ -4,4 +4,4 @@ Plain HTML, CSS and JavaScript, no build step. `index.html` holds all the text, 
 
 - `img/p/<n>.jpg`: previews for links in Recent engagements (`data-p="n"` on the link).
 - Each photo in the gallery carries its page colour in `data-c`.
-- Before the domain points here: remove the `noindex` line in `index.html` and add a `CNAME` file with `fabricio.work`.
+- `CNAME` tells GitHub Pages the domain. DNS is at GoDaddy: four `A` records on `@` for GitHub Pages, and `www` as a `CNAME` to `fabricioteixeira.github.io`.
