@@ -31,7 +31,7 @@ h2{margin-bottom:60px}
 #eng aside img,#aw img{filter:grayscale(1);transition:filter .5s,opacity .7s}
 @media(hover:hover){#eng aside img:hover,#aw img:hover{filter:none}}
 
-/* Recent projects: a list of names, and beside it the work or, when there is nothing to show, the words */
+/* Recent work: a list of names, and beside it the work or, when there is nothing to show, the words */
 /* the blue of Brazilians Who Design, spilling out of its browser */
 #spill{position:fixed;inset:0;z-index:-1;visibility:hidden;pointer-events:none}
 #side h2,#side nav a,#side nav li:last-child,#proj :is(h3,p),#eng :is(h2,li){transition:color .1s!important}

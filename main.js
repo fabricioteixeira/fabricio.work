@@ -33,7 +33,7 @@ function draw(t){requestAnimationFrame(draw);if(!seen||t-draw.l<30)return;draw.l
 }
 requestAnimationFrame(draw);
 }
-// recent projects: the pointer, the keyboard or a tap picks one
+// recent work: the pointer, the keyboard or a tap picks one
 const li=[...document.querySelectorAll('#list li')],small=matchMedia('(max-width:820px)');
 const choose=(x,tog)=>{const was=x.classList.contains('on');li.forEach(y=>{const o=y===x&&!(tog&&was);y.classList.toggle('on',o);y.firstChild.setAttribute('aria-expanded',o);y.querySelectorAll('video').forEach(v=>{if(o&&!was){v.currentTime=0;if(!still)v.play().catch(()=>{})}else if(!o)v.pause()})})};
 li.forEach(x=>{const b=x.firstChild;b.onpointerenter=e=>e.pointerType==='mouse'&&!small.matches&&choose(x);b.onfocus=()=>!small.matches&&b.matches(':focus-visible')&&choose(x);b.onclick=()=>choose(x,small.matches)});
