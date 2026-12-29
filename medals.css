@@ -12,4 +12,4 @@
 .med .strap.b{transform-origin:50% 100%;transform:rotate(var(--vee));filter:brightness(.93)}.med .strap.f{transform-origin:50% 100%;transform:rotate(calc(var(--vee)*-.75))}
 .med .disc{position:absolute;left:calc(var(--w)*-.54);width:calc(var(--w)*1.08);top:calc(var(--L) + var(--w)*(.55 - .802));transform-origin:50% calc(var(--w)*var(--e));filter:drop-shadow(0 calc(var(--w)*.07) calc(var(--w)*.06) rgb(0 0 0/.24))}
 .med .disc img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
-@media(max-width:820px){#rack{--w:min(23vw,16vh);--vee:1.4deg}#medal{grid-row:auto;grid-column:1/-1;height:53vw}#medal img{width:112vw;left:-42.6vw;top:-6.9vw}}
+@media(max-width:820px){#rack{--w:min(23vw,16vh);--vee:1.4deg}#medal{grid-row:auto;grid-column:1/-1;height:53vw}#medal img{width:112vw;left:-55vw;top:-6.9vw}}
