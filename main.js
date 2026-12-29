@@ -62,7 +62,7 @@ pin.onpointerdown=e=>{if(e.pointerType!=='mouse'||e.button)return;T.x=B.x;T.y=B.
 pin.onpointermove=e=>{if(!g0)return;T.x=e.clientX-g0[0];T.y=e.clientY-g0[1];wake()};
 pin.onpointerup=pin.onpointercancel=()=>{if(!g0)return;g0=null;T.s=1;if(!still){const v=Math.hypot(V.x,V.y),m=v?Math.min(v*.16,150)/v:0;T.x+=V.x*m;T.y+=V.y*m}wake()};}
 // photographs drift a little; the photo beside the engagements changes at each quarter of the list
-const ph=[...document.querySelectorAll('#day img')],as=[...document.querySelectorAll('#eng aside img')],el=$('#eng ul');let q=0;
+const ph=[...document.querySelectorAll('#day>img')],as=[...document.querySelectorAll('#eng aside img')],el=$('#eng ul');let q=0;
 // when the square fills the Brazilians Who Design video with blue, the same circle keeps growing over the page, and shrinks back with it
 // video frame (25 a second) -> centre and radius of the circle, in pixels of the 1440-wide recording, measured from the recording
 const RAD=[[36,1329,122,78],[37,1309,123,120],[38,1296,122,147],[39,1274,122,197],[40,1256,121,238],[41,1223,122,309],[42,1198,121,366],[43,1155,122,458],[44,1123,123,528],[45,1070,124,643],[46,1033,123,728],[47,973,123,862],[48,932,125,980],[50,850,180,1320],[56,720,300,2600],[64,720,400,4400],[143,720,450,4400],[146,850,450,1900],[148,910,445,1100],[149,933,435,918],[150,979,406,842],[151,1044,358,713],[152,1079,326,627],[153,1130,285,512],[154,1162,259,444],[155,1204,224,353],[156,1227,205,298],[157,1259,179,228],[158,1278,165,189],[159,1299,147,141],[160,1310,138,115],[161,1322,128,100],[162,1329,123,78]];
@@ -85,7 +85,7 @@ document.querySelectorAll('#eng a[data-p]').forEach(x=>{const on=(a,b)=>{const s
  x.onfocus=()=>{if(x.matches(':focus-visible')){const b=x.getBoundingClientRect();on(b.right,b.top)}};x.onblur=off});addEventListener('scroll',off,{passive:true});
 // each photograph has its own page colour, which arrives by itself when the photo comes into focus
 const day=$('#day');let foc=null;
-const focus=()=>{const h=innerHeight,r=day.getBoundingClientRect();let k=null;if(r.top<h*.62&&r.bottom>h*.5){let d=1e9;for(const x of ph){const b=x.getBoundingClientRect(),m=Math.max(0,b.top-h*.5,h*.5-b.bottom)+Math.abs((b.top+b.bottom)/2-h*.5)*.4-b.width*.12-(x===foc?60:0);if(m<d){d=m;k=x}}}
+const focus=()=>{if(document.body.classList.contains('reading'))return '#d8d4cc';const h=innerHeight,r=day.getBoundingClientRect();let k=null;if(r.top<h*.62&&r.bottom>h*.5){let d=1e9;for(const x of ph){const b=x.getBoundingClientRect(),m=Math.max(0,b.top-h*.5,h*.5-b.bottom)+Math.abs((b.top+b.bottom)/2-h*.5)*.4-b.width*.12-(x===foc?60:0);if(m<d){d=m;k=x}}}
  if(k!==foc){foc?.classList.remove('foc');k?.classList.add('foc');foc=k}return k?k.dataset.c:r.bottom<=h*.5?'#0a0a0a':'#ffffff'};
 const paint=()=>{const h=innerHeight,wk=$('#list').getBoundingClientRect();let c=focus();// black from the top to the end of the projects, then white: one change
  if(wk.bottom>h*.5)c='#000000';
